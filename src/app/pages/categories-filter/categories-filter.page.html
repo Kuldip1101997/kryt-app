@@ -1,0 +1,109 @@
+<ion-header>
+  <div style="padding: 20px;">
+    <div class="mainHeader">
+      <div class="left" style="gap: 15px;">
+        <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+        <img class="user_icon" [src]="userDetail?.profile" onerror="this.src='assets/images/profileImg.png'"
+          (click)="profilePage()" />
+        <p class="number_text">{{'Welcome' | translate}} {{userDetail?.username}}</p>
+      </div>
+    </div>
+    <ion-grid class="pad_0" style="margin-top: 20px;">
+      <ion-row>
+        <ion-col size="10" style="padding: 0px 10px 0px 0px; display: flex; align-items: center;">
+          <p class="cart_text">{{categoryName}}</p>
+          <!-- <ion-searchbar class="searchbar_text" name="search" [(ngModel)]="serchData"
+            (ngModelChange)="getProductBycategoryId('', 1, $event)"></ion-searchbar> -->
+        </ion-col>
+        <ion-col size="2" class="center" style="padding: 0px 0px 0px 10px;">
+          <div class="center" (click)="isAlertOpen=true">
+            <ion-icon class="filter_icon" name="filter"></ion-icon>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding:10px;">
+    <ion-grid class="pad_0" *ngIf="productData?.length!==0">
+      <ion-row>
+        <ion-col size="6" *ngFor="let item of productData">
+          <app-product-cards [item]="item"></app-product-cards>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <div class="center h_100">
+    <p *ngIf="productData?.length===0" class="noProducts_text">{{'No Products' | translate}}</p>
+  </div>
+
+  <ion-modal [isOpen]="isAlertOpen" (didDismiss)="isAlertOpen=false" cssClass="calendar5">
+    <ng-template>
+      <ion-content class="ion-padding content" style="--background: white !important;">
+        <div class="h_100 w_100 center">
+          <div class="mainIonContent_div">
+            <div class="d_flex" style="justify-content: space-between; align-items: center;">
+              <p class="cart_text1"></p>
+              <ion-icon class="closeCircle_icon" name="close-circle-outline" (click)="isAlertOpen=false"></ion-icon>
+            </div>
+
+            <div class="w_100">
+              <div class="w_100">
+                <div class="sortBy_div">
+                  <p class="sortBy_text">{{'Sort By' | translate}}</p>
+                  <div>
+                    <ion-icon *ngIf="!openSortBy" class="down_icon" name="chevron-down-circle"
+                      (click)="upAndDown('down')"></ion-icon>
+                    <ion-icon *ngIf="openSortBy" class="down_icon" name="chevron-up-circle"
+                      (click)="upAndDown('up')"></ion-icon>
+                  </div>
+                </div>
+                <div class="w_100" *ngIf="openSortBy">
+                  <div class="d_flex" style="margin-bottom: 10px;" *ngFor="let item of sortByData"
+                    (click)="multipleId(item?.value)">
+                    <ion-checkbox labelPlacement="end" [checked]="item?.value===sortData"></ion-checkbox>
+                    <p class="name_text">{{item?.name}}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="w_100">
+                <div class="sortBy_div">
+                  <p class="sortBy_text">{{'Categories' | translate}}</p>
+                  <div>
+                    <ion-icon *ngIf="!openCategories" class="down_icon" name="chevron-down-circle"
+                      (click)="upAndDowns('down')"></ion-icon>
+                    <ion-icon *ngIf="openCategories" class="down_icon" name="chevron-up-circle"
+                      (click)="upAndDowns('up')"></ion-icon>
+                  </div>
+                </div>
+                <div class="w_100" *ngIf="openCategories">
+                  <div class="d_flex" (click)="category('all','All')">
+                    <ion-checkbox labelPlacement="end" [checked]="'all'===categoryId"></ion-checkbox>
+                    <p class="name_text">{{'All' | translate}}</p>
+                  </div>
+                  <div class="d_flex" style="margin-bottom: 10px;" *ngFor="let item of categoryData"
+                    (click)="category(item?.slug,item?.name)">
+                    <ion-checkbox labelPlacement="end" [checked]="item?.slug===categoryId"></ion-checkbox>
+                    <p class="name_text">{{item?.name}}</p>
+                  </div>
+                </div>
+              </div>
+
+              <ion-button class="continue_btn" (click)="getProductBycategoryId('',1)">{{'Filter' |
+                translate}}</ion-button>
+            </div>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

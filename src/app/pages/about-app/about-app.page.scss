@@ -1,0 +1,54 @@
+ion-header {
+    background: black;
+    // height: 64px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.header-md {
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+}
+
+.mainHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+}
+
+.back_icon {
+    height: 25px;
+    width: 25px;
+    color: white;
+}
+
+.cart_text {
+    font-size: 20px;
+    font-weight: 500;
+    color: white;
+    margin: 0px;
+    padding-left: 10px;
+}
+
+.mainBackground {
+    --background: #F9F9F9;
+    height: 100%;
+    width: 100%;
+}
+
+.card {
+    background: white;
+    padding: 20px 20px 10px 20px;
+    border-radius: 5px;
+    box-shadow: 0px 4px 44px 0px #0000000F;
+}
+
+.loremIpsum_text {
+    font-size: 16px;
+    font-weight: 400;
+    color: black;
+    margin: 0px 0px 10px 0px;
+}

@@ -1,0 +1,159 @@
+<ion-header>
+  <div class="mainHeader">
+    <div class="left">
+      <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+      <p class="cart_text">{{'Product Details' | translate}}</p>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+
+    <div class="w_100" *ngIf="productIdData&&productIdData?.varients?.length>0">
+      <swiper-container [modules]="swiperModules" [options]="options" pagination="true" autoplay="true"
+        centered-slides="true" autoplay-delay="2500" autoplay-disable-on-interaction="false" spacebetween="10">
+        <swiper-slide *ngFor="let item of sizeData.image">
+          <div class="w_100 center">
+            <img class="w_100" style="height: 200px; object-fit: contain;" [src]="item" />
+          </div>
+        </swiper-slide>
+      </swiper-container>
+    </div>
+
+    <div class="selectDuration_div">
+      <p class="haifDay_text">{{activeButton}}</p>
+      <p class="haifDay_text" style="padding-top:5px;">{{currency}}{{selectedNameValue}}</p>
+
+      <p class="selectDuration_text">{{'Select Duration' | translate}}</p>
+
+      <div class="button_div" *ngFor="let item of productIdData?.attributes">
+        <ion-button class="haifDay_btn" [ngClass]="activeButton===item?.name?'activeButton':'activeButton1'"
+          (click)="haifDayButton(item)">{{item?.name}}</ion-button>
+      </div>
+      <ion-button class="sendInquiry_btn" (click)="isAlertOpen=true">{{'Send inquiry' | translate}}</ion-button>
+      <p class="shortDescription_text">{{productIdData?.short_description}}</p>
+      <p class="description_text">{{'Description' | translate}}</p>
+      <p class="longDescription_text">{{productIdData?.long_description}}</p>
+    </div>
+
+    <div class="w_100">
+      <p class="ratingsReviews_text">{{'Ratings & Reviews' | translate}}</p>
+      <div class="reviews_div">
+        <div class="center flex_col">
+          <p class="productReviews_text" [ngClass]="reviewsBtn==='Product'?'reviewsBtn':''"
+            (click)="productReviewsButton('Product')">{{'Product reviews' | translate}}</p>
+
+          <div class="w_100" *ngIf="reviewsBtn === 'Product'">
+            <p class="verySatisfied_text">{{productIdData?.rating}}<span class="verySatisfied_text1">/5 {{'Very
+                satisfied' | translate}}</span></p>
+
+            <div class="w_100" *ngFor="let item of productReviews">
+              <div class="productReviews_div">
+                <div class="username_div">
+                  <p class="username_text">{{item?.posted_by?.username?.charAt(0).toUpperCase()}}</p>
+                </div>
+                <div>
+                  <p class="username_text1">{{item?.posted_by?.username}}</p>
+                  <p class="created_date">{{moment(item?.createdAt).format("MMM DD, YYYY")}}</p>
+                </div>
+              </div>
+              <p class="description_text1">{{item?.description}}</p>
+              <div class="reviews_div1">
+                <star-rating [starType]="'svg'" [readOnly]="true" [rating]="item?.rating" name="rating"
+                  (ratingChange)="onRatingChange($event)"></star-rating>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="center flex_col">
+          <p class="sellerReviews_text" [ngClass]="reviewsBtn==='Seller'?'reviewsBtn':''"
+            (click)="productReviewsButton('Seller')">{{'Seller reviews' | translate}}</p>
+
+          <div class="w_100" *ngIf="reviewsBtn === 'Seller'">
+            <p class="verySatisfied_text">{{productIdData?.seller}}<span class="verySatisfied_text1">/5 {{'Very
+                satisfied' | translate}}</span></p>
+
+            <div class="w_100" *ngFor="let item of sellerReviews">
+              <div class="productReviews_div">
+                <div class="username_div">
+                  <p class="username_text">{{item?.posted_by?.username?.charAt(0).toUpperCase()}}</p>
+                </div>
+                <div>
+                  <p class="username_text1">{{item?.posted_by?.username}}</p>
+                  <p class="created_date">{{moment(item?.createdAt).format("MMM DD, YYYY")}}</p>
+                </div>
+              </div>
+              <p class="description_text1">{{item?.description}}</p>
+              <div class="reviews_div1">
+                <star-rating [starType]="'svg'" [readOnly]="true" [rating]="item?.rating" name="rating"
+                  [showHalfStars]="true"></star-rating>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <ion-modal [isOpen]="isAlertOpen" (didDismiss)="isAlertOpen=false"
+    [cssClass]="activeButton==='Long-Term'?'calendar3':'calendar4'">
+    <ng-template>
+      <ion-content class="ion-padding content" style="--background: white !important;">
+        <div class="h_100 w_100 center">
+          <div class="mainIonContent_div">
+            <div class="w_100" style="position: relative;">
+              <ion-icon class="close_icon" name="close" (click)="isAlertOpen=false"></ion-icon>
+
+              <form class="dateRange_div" #dateRangeForm="ngForm">
+                <p class="dateRange_text">{{'Date Range' | translate}}</p>
+
+                <div class="w_100">
+                  <p class="startDate">{{'Start Date' | translate}}</p>
+                  <input class="startDate_input" type='datetime-local' name="start_date"
+                    [(ngModel)]="dateRangeModel.start_date" #start_date="ngModel" required [min]="currentDate" />
+                  <p class="validField" *ngIf="submitted && start_date?.errors?.['required']">
+                    {{'Start Date is required' | translate}}.
+                  </p>
+                </div>
+
+                <div class="w_100" style="margin-top: 20px;" *ngIf="activeButton==='Long-Term'">
+                  <p class="startDate">{{'End Date' | translate}}</p>
+                  <input class="startDate_input" type='datetime-local' name="end_date"
+                    [(ngModel)]="dateRangeModel.end_date" #end_date="ngModel" required
+                    [min]="dateRangeModel.start_date" />
+                  <p class="validField" *ngIf="submitted && end_date?.errors?.['required']">
+                    {{'End Date is required' | translate}}.
+                  </p>
+                </div>
+
+                <div class="w_100" style="margin-top: 20px;">
+                  <p class="rooms_text">{{'How many rooms' | translate}}?</p>
+
+                  <div class="d_flex" style="margin-top: 20px;">
+                    <div class="remove_div" (click)="removeItem()">
+                      <ion-icon class="remove_icon" name="remove-outline"></ion-icon>
+                    </div>
+                    <p class="input_text mar_0">{{productIdData?.rooms || 0}}</p>
+                    <div class="add_div" (click)="addItem()">
+                      <ion-icon class="remove_icon" name="add-outline"></ion-icon>
+                    </div>
+                  </div>
+
+                </div>
+
+                <ion-button class="sendInquiry_btn1" (click)="sendInquiry(dateRangeForm)">{{'Send inquiry' |
+                  translate}}</ion-button>
+              </form>
+
+            </div>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

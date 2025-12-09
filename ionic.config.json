@@ -1,0 +1,7 @@
+{
+  "name": "kryt-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

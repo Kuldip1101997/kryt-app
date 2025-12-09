@@ -1,0 +1,60 @@
+<ion-header>
+  <div class="mainHeader_div">
+    <div class="mainHeader">
+      <div class="left">
+        <ion-icon class="back_icon" name="chevron-back-outline" (click)="goBack()"></ion-icon>
+        <p class="cart_text">{{'Profile' | translate}}</p>
+      </div>
+      <ion-icon *ngIf="!isEdit" (click)="isEdit= true" class="editIcon1" name="create"></ion-icon>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+
+    <div class="center flex_col" style="position: relative;">
+      <img class="profile_img" [src]="imagesSource" />
+      <div class="editIcon_div" *ngIf="isEdit" (click)="takePicture()">
+        <ion-icon class="editIcon" name="create"></ion-icon>
+      </div>
+      <p class="itunuoluwaAbidoye_text">{{profileData?.username}}</p>
+      <p class="itunuoluwaEmail_text">{{profileData?.email}}</p>
+    </div>
+
+    <form class="w_100" #profileForm="ngForm">
+      <ion-input [readonly]="!isEdit" class="fullName_input" type="text" [placeholder]="'First Name' | translate"
+        name="fullName" [(ngModel)]="profileModel.fullName" #fullName="ngModel" required></ion-input>
+      <p class="validField" *ngIf="submitted && fullName?.errors?.['required']">
+        {{'Full Name is required' | translate}}.
+      </p>
+
+      <ion-input [readonly]="!isEdit" class="lastName_input" type="text" [placeholder]="'Email' | translate"
+        name="lastName" pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" [(ngModel)]="profileModel.email"
+        #email="ngModel" required></ion-input>
+      <p class="validField" *ngIf="submitted && email?.errors?.['required']">
+        {{'Email is required' | translate}}.
+      </p>
+
+      <p class="validField" *ngIf="submitted && email?.errors?.['pattern']">
+        {{'Invalid your email' | translate}}
+      </p>
+
+      <div class="mobileNumber_div">
+        <flag style="padding-right: 20px;" [code]="contryCodes" [size]="'lg'" [effect]="'round'"></flag>
+        <ion-input [readonly]="!isEdit" class="mobileNumber_input" type="number"
+          [placeholder]="'Phone Number' | translate" name="phoneNumber" [(ngModel)]="profileModel.phoneNumber"
+          #phoneNumber="ngModel" required></ion-input>
+      </div>
+      <p class="validField" *ngIf="submitted && phoneNumber?.errors?.['required']">
+        {{'Phone Number is required' | translate}}.
+      </p>
+
+      <div class="center">
+        <ion-button class="continue_btn" *ngIf="isEdit" (click)="updateProfile(profileForm)">{{'Update Profile' |
+          translate}}</ion-button>
+      </div>
+    </form>
+
+  </div>
+</ion-content>

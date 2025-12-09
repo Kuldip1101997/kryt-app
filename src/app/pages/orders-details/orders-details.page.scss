@@ -1,0 +1,145 @@
+ion-header {
+    background: white;
+    // height: 64px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    box-shadow: 0px 3px 8px 0px #0000001F !important;
+}
+
+.mainHeader {
+    width: 100%;
+    padding: 20px;
+}
+
+.back_icon {
+    height: 25px;
+    width: 25px;
+    color: black;
+}
+
+.cart_text {
+    font-size: 20px;
+    font-weight: 500;
+    color: black;
+    margin: 0px;
+    padding-left: 10px;
+}
+
+.mainBackground {
+    --background: white;
+    height: 100%;
+    width: 100%;
+}
+
+.mainCementDiv {
+    margin-top: 20px;
+}
+
+.cement_text {
+    font-size: 24px;
+    font-weight: 600;
+    color: black;
+    margin: 0px;
+}
+
+.brandName_text {
+    font-size: 18px;
+    font-weight: 400;
+    color: black;
+    margin: 20px 0px 0px 0px;
+}
+
+.color_dot {
+    width: 20px;
+    height: 20px;
+    background: black;
+    border-radius: 100%;
+    margin: 20px 0px 0px 0px;
+    border: 1px solid black;
+}
+
+.mainCardDiv {
+    display: flex;
+    // justify-content: center;
+    // align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+    width: 100%;
+    overflow-y: auto;
+}
+
+.card {
+    // background: #BECCEE;
+    background: white;
+    border: 1px solid #E2D6DA;
+    border-radius: 8px;
+    padding: 20px;
+    width: 150px !important;
+    position: relative;
+}
+
+.kg_text {
+    font-size: 14px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+    width: 120px !important;
+}
+
+.mainOffDiv {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.off_text {
+    font-size: 18px;
+    font-weight: 600;
+    color: black;
+    margin: 0px;
+    padding-top: 10px;
+}
+
+.off_text1 {
+    font-size: 18px;
+    color: black;
+    margin: 0px;
+    padding-top: 10px;
+}
+
+.mainProductInformationDiv {
+    margin-top: 20px;
+}
+
+.productInformationDiv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.productInformation_text {
+    font-size: 18px;
+    font-weight: 500;
+    color: black;
+    margin: 0px;
+}
+
+.countryOfOrigin_text {
+    font-size: 14px;
+    font-weight: 500;
+    color: black;
+    margin: 0px;
+    padding-top: 10px;
+}
+
+.india_text {
+    font-size: 14px;
+    font-weight: 400;
+    color: #87848A;
+    margin: 0px;
+    padding-top: 5px;
+}

@@ -1,0 +1,55 @@
+<ion-header>
+  <div style="padding: 20px;">
+    <div class="mainHeader">
+      <div class="left" style="gap: 15px;">
+        <img class="user_icon" [src]="userDetail?.profile" onerror="this.src='assets/images/profileImg.png'"
+          (click)="profilePage()" />
+        <p class="number_text">{{'Welcome'| translate}} {{userDetail?.username}}</p>
+      </div>
+    </div>
+    <ion-searchbar class="searchbar_text" (click)="searchPage()"></ion-searchbar>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding:20px;">
+
+    <swiper-container [modules]="swiperModules" [options]="options" pagination="true" autoplay="true"
+      centered-slides="true" autoplay-delay="2500" autoplay-disable-on-interaction="false" spacebetween="10">
+      <swiper-slide *ngFor="let item of settingData">
+        <img class="swiperSlide_img" [src]="item" />
+      </swiper-slide>
+    </swiper-container>
+
+    <div class="w_100">
+      <div class="goToItems_div">
+        <p class="goToItems_text">{{'Your Go-to Items' | translate}}</p>
+        <div class="seeAll_div" (click)="productViewPage()">
+          <p class="seeAll_text">{{'See All'| translate}}</p>
+          <ion-icon class="forwardOutline_text" name="chevron-forward-outline"></ion-icon>
+        </div>
+      </div>
+
+      <div class="mainGoToItemsCard">
+        <div class="productCard_div">
+          <app-product-card *ngFor="let item of productData" [item]="item"></app-product-card>
+        </div>
+      </div>
+    </div>
+
+    <div class="w_100">
+      <div class="goToItems_div">
+        <p class="goToItems_text">{{'Explore By Categories' | translate}}</p>
+        <div class="seeAll_div" (click)="categoriesPage()">
+          <p class="seeAll_text">{{'See All' | translate}}</p>
+          <ion-icon class="forwardOutline_text" name="chevron-forward-outline"></ion-icon>
+        </div>
+      </div>
+
+      <div class="categoriesCard_div">
+        <app-categories-card *ngFor="let item of categoryData" [item]="item"></app-categories-card>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

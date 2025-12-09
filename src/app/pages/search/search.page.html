@@ -1,0 +1,25 @@
+<ion-header>
+  <div style="padding: 20px;">
+    <div class="mainHeader">
+      <div class="left" style="gap: 15px;">
+        <img class="user_icon" [src]="userDetail?.profile" onerror="this.src='assets/images/profileImg.png'"
+          (click)="profilePage()" />
+        <p class="number_text">{{'Welcome' | translate}} {{userDetail?.username}}</p>
+      </div>
+    </div>
+    <ion-searchbar class="searchbar_text" name="search" [(ngModel)]="serchData"
+      (ngModelChange)="productsearch($event)"></ion-searchbar>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding:10px;">
+    <ion-grid class="pad_0">
+      <ion-row>
+        <ion-col size="6" *ngFor="let item of productData">
+          <app-product-cards [item]="item"></app-product-cards>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>

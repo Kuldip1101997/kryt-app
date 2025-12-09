@@ -1,0 +1,80 @@
+.goToItemsCard {
+    width: 100%;
+    border-radius: 15px;
+    background: white;
+    padding: 10px;
+    box-shadow: 0px 0px 8px 0px #00000029;
+    position: relative;
+}
+
+.starDiv {
+    background: url('../../../assets/images/star.png') no-repeat;
+    height: 50px;
+    width: 50px;
+    position: absolute;
+    top: -20px;
+    right: -15px;
+}
+
+.offers_text {
+    font-size: 10px;
+    font-weight: 500;
+    color: white;
+    margin: 0px;
+    position: absolute;
+    top: 18px;
+    right: 15px;
+}
+
+.goToImg {
+    width: 120px;
+    height: 88px;
+    object-fit: contain;
+}
+
+.ultraCement_text {
+    font-size: 14px;
+    font-weight: 600;
+    color: black;
+    margin: 0px;
+    height: 35px;
+}
+
+.goToItems_div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ultraCement_text2 {
+    font-size: 12px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+    padding-top: 10px;
+}
+
+.ultraCement_text3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #777777;
+    margin: 0px;
+    padding-top: 5px;
+}
+
+.addIconDiv {
+    height: 32px;
+    width: 32px;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0px 0px 4px 0px #99267C29;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.addIcon {
+    height: 16px;
+    width: 16px;
+    color: black;
+}

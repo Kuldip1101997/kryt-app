@@ -1,0 +1,289 @@
+ion-header {
+    background: white;
+    // height: 64px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    box-shadow: 0px 3px 8px 0px #0000001F !important;
+}
+
+.mainHeader {
+    width: 100%;
+    padding: 20px;
+}
+
+.back_icon {
+    height: 25px;
+    width: 25px;
+    color: black;
+}
+
+.cart_text {
+    font-size: 20px;
+    font-weight: 500;
+    color: black;
+    margin: 0px;
+    padding-left: 10px;
+}
+
+.mainBackground {
+    --background: white;
+    height: 100%;
+    width: 100%;
+}
+
+.cement_text {
+    font-size: 20px;
+    font-weight: 600;
+    color: black;
+    margin: 20px 0px 0px 0px;
+}
+
+.mainOffDiv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    // margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.off_text {
+    font-size: 24px;
+    font-weight: 600;
+    color: black;
+    margin: 0px;
+}
+
+.add_btn {
+    --background: black;
+    width: 80px;
+    height: 32px;
+    --border-radius: 8px;
+    font-size: 20px;
+    font-weight: 500;
+    color: white;
+    margin: 0px;
+}
+
+.shortDescription_text {
+    font-size: 14px;
+    font-weight: 400;
+    color: #87848A;
+    margin: 10px 0px;
+}
+
+.off_text1 {
+    font-size: 16px;
+    font-weight: 400;
+    color: #87848A;
+    margin: 0px 10px;
+}
+
+.off_text2 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #595959;
+    margin: 0px;
+}
+
+.description_text {
+    font-size: 18px;
+    font-weight: 500;
+    color: black;
+    margin: 20px 0px 0px 0px;
+}
+
+.longDescription_text {
+    font-size: 14px;
+    font-weight: 400;
+    color: #87848A;
+    margin: 10px 0px 0px 0px;
+}
+
+.KeyAttributes_div {
+    margin-top: 20px;
+    border-top: 1px solid #DDDDDD;
+    padding-top: 20px;
+}
+
+.KeyAttributes_text {
+    font-size: 16px;
+    font-weight: 700;
+    color: #222222;
+    margin: 0px;
+}
+
+.attributes_text {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0C0A09;
+    margin: 10px 0px 10px 0px;
+}
+
+.supported_div {
+    width: 100%;
+    height: 28px;
+    background: #F4F4F4;
+    border: 1px solid #DDDDDD;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.supported_text {
+    font-size: 10px;
+    font-weight: 400;
+    color: #222222;
+    margin: 0px;
+}
+
+.windows_div {
+    width: 100%;
+    height: 28px;
+    background: white;
+    border: 1px solid #DDDDDD;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.windows_text {
+    font-size: 10px;
+    font-weight: 500;
+    color: #222222;
+    margin: 0px;
+}
+
+.frequentlyBoughtTogether_card {
+    background: #EBEBEB;
+    padding: 20px;
+}
+
+.frequentlyBoughtTogether_text {
+    font-size: 18px;
+    font-weight: 600;
+    color: black;
+    margin: 0px 0px 20px 0px;
+}
+
+.ratingsReviews_text {
+    font-size: 18px;
+    font-weight: 700;
+    color: black;
+    margin: 20px 0px 0px 0px;
+}
+
+.reviews_div {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 10px;
+    gap: 10px;
+}
+
+.productReviews_text {
+    font-size: 16px;
+    font-weight: 400;
+    color: black;
+    margin: 0px 0px 20px 0px;
+}
+
+.reviewsBtn {
+    text-underline-offset: 8px;
+    text-decoration-line: underline;
+}
+
+.verySatisfied_text {
+    font-size: 16px;
+    color: black;
+    font-weight: 700;
+    margin: 0px;
+}
+
+.verySatisfied_text1 {
+    font-size: 12px;
+    color: black;
+    font-weight: 400;
+    margin: 0px;
+}
+
+.productReviews_div {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-top: 20px;
+    gap: 20px;
+}
+
+.username_div {
+    background: black;
+    width: 40px;
+    height: 40px;
+    border-radius: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.username_text {
+    font-size: 12px;
+    font-weight: 400;
+    color: white;
+    margin: 0px;
+}
+
+.username_text1 {
+    font-size: 12px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+}
+
+.created_date {
+    font-size: 12px;
+    font-weight: 400;
+    color: black;
+    margin: 5px 0px 0px 0px;
+}
+
+.description_text1 {
+    font-size: 12px;
+    font-weight: 400;
+    color: black;
+    margin: 20px 0px 0px 0px;
+}
+
+.reviews_div1 {
+    // border: 1px solid #7D1BB2;
+    // border-radius: 14px;
+    // height: 50px;
+    // width: 185px;
+    // background: white;
+    // padding: 10px;
+    margin: 20px 0px 0px 0px;
+    display: flex;
+    // flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.sellerReviews_text {
+    font-size: 16px;
+    font-weight: 400;
+    color: black;
+    margin: 0px 0px 20px 0px;
+}
+
+.ChatWithSeller_btn {
+    --background: black;
+    // width: 80px;
+    height: 50px;
+    --border-radius: 8px;
+    font-size: 16px;
+    font-weight: 400;
+    color: white;
+    margin: 20px 0px 0px 0px;
+    text-transform: capitalize;
+}

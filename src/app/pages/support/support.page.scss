@@ -1,0 +1,134 @@
+ion-header {
+    background: black;
+    // height: 64px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.header-md {
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+}
+
+.mainHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+}
+
+.back_icon {
+    height: 25px;
+    width: 25px;
+    color: white;
+}
+
+.cart_text {
+    font-size: 20px;
+    font-weight: 500;
+    color: white;
+    margin: 0px;
+    padding-left: 10px;
+}
+
+.mainBackground {
+    --background: #F9F9F9;
+    height: 100%;
+    width: 100%;
+}
+
+.message_div1 {
+    padding-top: 10px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+}
+
+.areYouThere_div {
+    background: lightgray;
+    max-width: 70%;
+    width: max-content;
+    padding: 10px;
+    border-radius: 10px 10px 10px 0px;
+    display: flex;
+    flex-direction: column;
+}
+
+.areYouThere_text {
+    color: black;
+    font-size: 16px;
+    font-weight: 400;
+    margin: 0px;
+}
+
+.messageTime {
+    color: black;
+    font-size: 12px;
+    font-weight: 400;
+    margin: 0px;
+    padding-top: 10px;
+}
+
+.message_div {
+    padding-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    flex-direction: column;
+}
+
+.areYouThere_div1 {
+    background: black;
+    max-width: 70%;
+    width: max-content;
+    padding: 10px;
+    border-radius: 10px 10px 0px 10px;
+}
+
+.areYouThere_text {
+    color: white;
+    font-size: 16px;
+    font-weight: 400;
+    margin: 0px;
+}
+
+.mineBackground1 {
+    background: black;
+    background-size: cover;
+    padding: 20px 10px;
+    position: absolute;
+    width: 100%;
+    bottom: 0px;
+}
+
+.email {
+    border: 1px solid black;
+    border-radius: 12px;
+    color: black;
+    font-size: 16px;
+    font-weight: 400;
+    // --border-color: #017A8E;
+    padding: 0px 10px !important;
+    width: 80%;
+    background: white;
+}
+
+.send_div {
+    height: 45px;
+    width: 45px;
+    --border-radius: 100%;
+    --background: white;
+
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    z-index: 9999;
+    margin: 0px;
+}
+
+.send_icon {
+    color: black;
+}

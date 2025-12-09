@@ -1,0 +1,20 @@
+<div class="goToItemsCard">
+    <div class="starDiv" *ngIf="off">
+        <p class="offers_text">{{off}}% <br />{{'off' | translate}}</p>
+    </div>
+    <img class="goToImg" src={{item?.varients[0]?.image[0]}} (click)="productDetailsPage(item?.slug)" />
+    <p class="ultraCement_text">{{item?.name}}</p>
+    <div class="goToItems_div">
+        <div *ngIf="webType==='Products'">
+            <del *ngIf="item?.offer" class="ultraCement_text2">{{currency}}{{item?.offer}}</del>
+            <p *ngIf="item?.price" class="ultraCement_text3">{{currency}}{{item?.price}}</p>
+        </div>
+        <div *ngIf="webType==='Business'">
+            <p *ngIf="item?.attributes[0].name" class="ultraCement_text2">{{item?.attributes[0].name}}</p>
+            <p *ngIf="item?.attributes[0].value" class="ultraCement_text3">{{currency}}{{item?.attributes[0].value}}</p>
+        </div>
+        <div class="addIconDiv" *ngIf="webType!=='Business'">
+            <ion-icon class="addIcon" name="add-sharp" (click)="addCart()"></ion-icon>
+        </div>
+    </div>
+</div>

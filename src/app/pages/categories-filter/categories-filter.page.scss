@@ -1,0 +1,168 @@
+ion-header {
+    background: black;
+}
+
+.header-md {
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+}
+
+.mainHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.back_icon {
+    height: 25px;
+    width: 25px;
+    color: white;
+}
+
+.location_icon {
+    height: 24px;
+    width: 20px;
+    color: white;
+}
+
+.number_text {
+    font-size: 16px;
+    font-weight: 500;
+    color: white;
+    margin: 0px;
+}
+
+.user_icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 100%;
+}
+
+.sc-ion-searchbar-md-h {
+    --background: var(--ion-background-color, #fff);
+    --border-radius: 8px !important;
+    --box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 3px 1px -2px rgba(0, 0, 0, 0.2), 0 1px 5px 0 rgba(0, 0, 0, 0.12);
+    --cancel-button-color: var(--ion-color-step-900, var(--ion-text-color-step-100, #1a1a1a));
+    --clear-button-color: initial;
+    --color: var(--ion-color-step-850, var(--ion-text-color-step-150, #262626));
+    --icon-color: var(--ion-color-step-600, var(--ion-text-color-step-400, #666666));
+    -webkit-padding-start: 8px;
+    padding-inline-start: 0px !important;
+    -webkit-padding-end: 8px;
+    padding-inline-end: 0px !important;
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+    background: inherit;
+}
+
+.searchbar_text {
+    margin: 0px;
+    --background: white;
+    --color: #666666;
+}
+
+.weProvideDelieveryDiv {
+    background: linear-gradient(90deg, #444444 0%, #333333 100%);
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.weProvideDelievery_text {
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 600;
+    color: white;
+}
+
+.mainBackground {
+    --background: white;
+    height: 100%;
+    width: 100%;
+}
+
+.mainGoToItemsCard {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.productCard_div {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 20px;
+}
+
+.filter_icon {
+    color: white;
+    font-size: 30px;
+}
+
+.closeCircle_icon {
+    height: 30px;
+    width: 30px;
+    color: black;
+}
+
+.sortBy_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0px 20px 0px;
+}
+
+.sortBy_text {
+    font-size: 18px;
+    color: black;
+    font-weight: 600;
+    margin: 0px;
+}
+
+.name_text {
+    font-size: 16px;
+    color: black;
+    font-weight: 400;
+    margin: 0px 0px 10px 10px !important;
+}
+
+.down_icon {
+    color: black;
+    font-size: 25px;
+}
+
+.continue_btn {
+    width: 100%;
+    height: 40px;
+    --background: black;
+    --border-radius: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    color: white;
+    text-transform: capitalize;
+    margin: 0px;
+
+    &::part(native) {
+        border-radius: 5px;
+    }
+}
+
+.cart_text {
+    font-size: 16px;
+    font-weight: 500;
+    color: white;
+    margin: 0px;
+}
+
+.noProducts_text {
+    font-size: 24px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+}

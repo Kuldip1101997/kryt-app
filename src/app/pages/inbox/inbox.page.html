@@ -1,0 +1,33 @@
+<ion-header>
+  <div class="mainHeader">
+    <div class="left">
+      <ion-icon class="back_icon" name="chevron-back-outline" (click)="goBack()"></ion-icon>
+      <p class="cart_text">{{'Messenger' | translate}}</p>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+
+    <div class="mainCard">
+      <div class="card" *ngFor="let item of userList" (click)="onChat(item)">
+        <div class="myAccount_div">
+          <div class="username">
+            <p class="myAccount" style="color: white; font-size:20px; width: 20px;text-align: center;">
+              {{item?.user?.username?.charAt(0)}}</p>
+          </div>
+          <!-- <img class="user_img" src="../../../assets/images/image-2.png" /> -->
+          <div>
+            <p class="myAccount">{{item?.user?.username}}</p>
+            <p class="makeChanges_text">{{item?.lastmsg}}</p>
+          </div>
+        </div>
+        <!-- <div class="forwardIcon_div">
+        <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+      </div> -->
+      </div>
+    </div>
+
+  </div>
+</ion-content>

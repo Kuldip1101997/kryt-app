@@ -1,0 +1,60 @@
+<ion-tabs (ionTabsWillChange)="selected($event)">
+
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button tab="home">
+      <div class="tabsSelected center" *ngIf="currentTabs==='home'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-1selected.svg"></ion-icon>
+        <ion-label class="labelText">{{'Home' | translate}}</ion-label>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='home'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-1.svg"></ion-icon>
+        <ion-label class="labelText1">{{'Home' | translate}}</ion-label>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button>
+      <div class="tabsSelected center" *ngIf="webType==='Products'" (click)="setWebType('Business')">
+        <ion-icon class="icon_business" name="business"></ion-icon>
+        <ion-label class="labelText">{{'Business' | translate}}</ion-label>
+      </div>
+      <div class="tabsSelected center" *ngIf="webType==='Business'" (click)="setWebType('Products')">
+        <ion-icon class="icon_products" name="grid-outline"></ion-icon>
+        <ion-label class="labelText1">{{'Products' | translate}}</ion-label>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="categories">
+      <div class="tabsSelected center" *ngIf="currentTabs==='categories'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-2selected.svg"></ion-icon>
+        <ion-label class="labelText">{{'Categories' | translate}}</ion-label>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='categories'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-2.svg"></ion-icon>
+        <ion-label class="labelText1">{{'Categories' | translate}}</ion-label>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="cart">
+      <div class="tabsSelected center" *ngIf="currentTabs==='cart'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-4selected.svg"></ion-icon>
+        <ion-label class="labelText">{{'Cart' | translate}}</ion-label>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='cart'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-4.svg"></ion-icon>
+        <ion-label class="labelText1">{{'Cart' | translate}}</ion-label>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="settings">
+      <div class="tabsSelected center" *ngIf="currentTabs==='settings'">
+        <ion-icon class="icon1" name="person-circle-outline"></ion-icon>
+        <ion-label class="account_labelText">{{'Account' | translate}}</ion-label>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='settings'">
+        <ion-icon class="icon2" name="person-circle-outline"></ion-icon>
+        <ion-label class="account_labelText1">{{'Account' | translate}}</ion-label>
+      </div>
+    </ion-tab-button>
+  </ion-tab-bar>
+
+</ion-tabs>

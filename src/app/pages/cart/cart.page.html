@@ -1,0 +1,184 @@
+<ion-header>
+  <div class="mainHeader">
+    <div class="left" style="padding:20px 0px;">
+      <p class="cart_text">{{'Cart' | translate}} {{cartData?.length}}</p>
+    </div>
+    <div class="center" *ngIf="cartData?.length" style="padding:11px 0px;">
+      <ion-button class="emptyCart_btn" (click)="emptyCartPopup()">{{'Empty Cart' | translate}}</ion-button>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+
+  <div class="orderCard" *ngFor="let item of cartData;let i=index">
+    <ion-grid class="pad_0">
+      <ion-row style="border-bottom: 1px solid #EDEDED; padding:20px 0px;">
+        <ion-col size="8" class="pad_0">
+          <div class="tataSaltDiv">
+            <img class="tataSalt_img" [src]="item?.varients[0]?.image[0]" />
+            <div style="padding-left: 10px;">
+              <p class="tataSalt_text">{{item?.name}}</p>
+              <p *ngIf="item?.price" class="tataSalt_rs">{{currency}}{{item?.price}} <del *ngIf="item?.offer"
+                  class="tataSalt_rs1">{{currency}}{{item?.offer}}</del></p>
+              <p class="color_dot" *ngIf="item?.color" [ngStyle]="{background: item?.color}"></p>
+            </div>
+          </div>
+          <!-- <ion-button class="tataSalt_btn">{{item?.varients[0]?.size[0]?.size}}</ion-button> -->
+        </ion-col>
+        <ion-col size="4" class="pad_0 mainCloseDiv">
+          <div class="mainCloseDiv">
+            <ion-icon class="close_icon" name="close-outline" (click)="deleteItem(i)"></ion-icon>
+            <div class="d_flex" style="margin-top: 20px;">
+              <div class="remove_div" (click)="removeItem(item)">
+                <ion-icon class="remove_icon" name="remove-outline"></ion-icon>
+              </div>
+              <p class="input_text mar_0">{{item?.qty}}</p>
+              <div class="add_div" (click)="addItem(item)">
+                <ion-icon class="remove_icon" name="add-outline"></ion-icon>
+              </div>
+            </div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <div class="center flex_col cartEmpty_div" *ngIf="!cartData?.length">
+    <img class="cart_img" src="../../../assets/images/cartImg.png" />
+    <p class="cartEmpty_text">{{'Your cart is empty' | translate}}.</p>
+    <ion-button class="browseProducts_btn" (click)="browseProducts()">{{'Browse Products' | translate}}</ion-button>
+  </div>
+
+  <div class="frequentlyCard">
+    <div class="goToItems_div w_100">
+      <p class="goToItems_text w_100">{{'Frequently Bought Together' | translate}}</p>
+    </div>
+    <div class="mainGoToItemsCard">
+      <div class="productCard_div">
+        <app-product-card *ngFor="let item of productData" [item]="item" (addTocart)="getProduct()"></app-product-card>
+      </div>
+    </div>
+  </div>
+
+  <div class="itemTotalCard" *ngIf="cartData?.length">
+    <div class="itemTotalDiv">
+      <p class="itemTotal_text">{{'Item Total' | translate}}</p>
+      <p class="itemTotal_rs" style="color: black;">{{currency}}{{cartTotal}}</p>
+    </div>
+
+    <!-- <div class="itemTotalDiv">
+      <p class="deliveryFee_text">Delivery Fee</p>
+      <p class="itemTotal_rs" style="color: black;">₹{{deliveryCharge}}</p>
+    </div> -->
+
+    <div class="totalPayableDiv">
+      <p class="itemTotal_text">{{'Total Payable' | translate}}</p>
+      <p class="itemTotal_rs" style="color: black;">{{currency}}{{mainTotal}}</p>
+    </div>
+  </div>
+
+  <div class="home_div" *ngIf="cartData?.length">
+    <ion-button class="pay_btn" (click)="placeOrder()">{{'CONTINUE TO PAY' | translate}}
+      {{currency}}{{cartTotal}}</ion-button>
+  </div>
+
+  <ion-modal [isOpen]="isAlertOpen" (didDismiss)="isAlertOpen = false" cssClass="calendar">
+    <ng-template>
+      <ion-content class="ion-padding content" style="--background: white !important;">
+        <div class="h_100 w_100 center">
+          <div class="mainIonContent_div">
+            <div class="w_100" *ngIf="!showPayment">
+              <div class="d_flex" style="justify-content: space-between; align-items: center;">
+                <p class="cart_text1">{{'Shipping Address' | translate}}</p>
+                <ion-icon class="closeCircle_icon" name="close-circle-outline"
+                  (click)="shippingAddressForms()"></ion-icon>
+              </div>
+
+              <form class="w_100" #shippingAddressForm="ngForm">
+                <ion-input class="firstName_text" type="text" [placeholder]="'First Name' | translate" name="firstName"
+                  [(ngModel)]="shippingAddressModel.firstName" #firstName="ngModel" required></ion-input>
+                <p class="validField" *ngIf="submitted && firstName?.errors?.['required']">
+                  {{'First Name is required | translate}}.
+                </p>
+
+                <ion-input class="address_text" type="text" [placeholder]="'Address' | translate" name="address"
+                  [(ngModel)]="shippingAddressModel.address" #address="ngModel" required></ion-input>
+                <!-- inputmode="numeric" -->
+                <p class="validField" *ngIf="submitted && address?.errors?.['required']">
+                  {{'Address is required' | translate}}.
+                </p>
+
+                <ion-input class="pinCode_text" type="text" [placeholder]="'Pin Code' | translate" name="pinCode"
+                  [(ngModel)]="shippingAddressModel.pinCode" #pinCode="ngModel" required></ion-input>
+                <p class="validField" *ngIf="submitted && pinCode?.errors?.['required']">
+                  {{'Pin Code is required' | translate}}.
+                </p>
+
+                <ion-input class="phoneNumber_text" type="number" [placeholder]="'Phone Number' | translate"
+                  name="phoneNumber" [(ngModel)]="shippingAddressModel.phoneNumber" #phoneNumber="ngModel"
+                  required></ion-input>
+                <p class="validField" *ngIf="submitted && phoneNumber?.errors?.['required']">
+                  {{'Phone Number is required' | translate}}.
+                </p>
+
+                <ion-input class="city_text" type="text" [placeholder]="'City' | translate" name="city"
+                  [(ngModel)]="shippingAddressModel.city" #city="ngModel" required></ion-input>
+                <p class="validField" *ngIf="submitted && city?.errors?.['required']">
+                  {{'City is required' | translate}}.
+                </p>
+
+                <!-- <ion-input class="country_text" type="text" [placeholder]="'Country' | translate" name="country"
+                  [(ngModel)]="shippingAddressModel.country" #country="ngModel" required></ion-input>
+                <p class="validField" *ngIf="submitted && country?.errors?.['required']">
+                  {{'Country is required' | translate}}.
+                </p> -->
+
+                <div class="ionSelect">
+                  <div class="w_100 right">
+                    <ngx-select-dropdown class="w_100 ngxSelectDropdown" [config]="config" name="contry"
+                      (change)="selectionChanged($event)" [(ngModel)]="selectedContry"
+                      [options]="allContryCode"></ngx-select-dropdown>
+                  </div>
+                </div>
+
+                <ion-button class="signIn_btn" (click)="createProductRquest(shippingAddressForm)">{{'Place Order' |
+                  translate}}</ion-button>
+              </form>
+            </div>
+
+            <div *ngIf="showPayment && payPalConfig">
+              <div class="d_flex" style="justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <p class="cart_text1">{{'PayPal Payment' | translate}}</p>
+                <ion-icon class="closeCircle_icon" name="close-circle-outline"
+                  (click)="shippingAddressForms()"></ion-icon>
+              </div>
+              <ngx-paypal [config]="payPalConfig"></ngx-paypal>
+            </div>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal [isOpen]="isAlertOpen2" (didDismiss)="isAlertOpen2=false" cssClass="calendar1">
+    <ng-template>
+      <ion-content class="ion-padding content" style="--background: white !important;">
+        <div class="h_100 w_100 center">
+          <div class="mainIonContent_div">
+            <div class="h_100 w_100 center flex_col" style="position: relative;">
+              <!-- <ion-icon class="close_icons" (click)="isAlertOpen2=false" name="close"></ion-icon> -->
+              <p class="logout_text">{{'Are you sure of clearing your cart' | translate}}?</p>
+
+              <div class="w_100 center" style="gap: 20px;">
+                <ion-button class="signIn_btn-1" (click)="isAlertOpen2=false">{{'No' | translate}}</ion-button>
+                <ion-button class="signIn_btn-2" (click)="emptyCart()">{{'Yes, Clear' | translate}}</ion-button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

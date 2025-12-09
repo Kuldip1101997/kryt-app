@@ -1,0 +1,54 @@
+<ion-header>
+  <div class="mainHeader">
+    <div class="left">
+      <ion-icon class="back_icon" name="chevron-back-outline" (click)="goBack()"></ion-icon>
+      <p class="cart_text">{{'Help and support' | translate}}</p>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+
+    <form class="w_100" #supportForm="ngForm">
+      <ion-input class="fullName_input" type="text" [placeholder]="'Full Name' | translate" name="first_name"
+        [(ngModel)]="supportModel.first_name" #first_name="ngModel" required></ion-input>
+      <p class="validField" *ngIf="submitted && first_name?.errors?.['required']">
+        {{'Full Name is required' | translate}}.
+      </p>
+
+      <ion-input class="phoneNumber_input" type="number" [placeholder]="'Phone Number' | translate" name="phone"
+        [(ngModel)]="supportModel.phone" #phone="ngModel" required></ion-input>
+      <p class="validField" *ngIf="submitted && phone?.errors?.['required']">
+        {{'Phone Number is required' | translate}}.
+      </p>
+      <!-- inputmode="numeric" maxlength="10" minlength="10" -->
+      <!-- <p class="validField" *ngIf="submitted && phone?.errors?.['minlength']">
+        Invalid mobile number
+      </p> -->
+
+      <ion-input class="phoneNumber_input" type="email" [placeholder]="'Email' | translate" name="email"
+        pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" [(ngModel)]="supportModel.email" #email="ngModel"
+        required></ion-input>
+      <p class="validField" *ngIf="submitted && email?.errors?.['required']">
+        {{'Email is required' | translate}}.
+      </p>
+
+      <p class="validField" *ngIf="submitted && email?.errors?.['pattern']">
+        {{'Invalid your email' | translate}}
+      </p>
+
+      <textarea class="message_text" [placeholder]="'Message' | translate" rows="5" name="description"
+        [(ngModel)]="supportModel.description" #description="ngModel" required></textarea>
+      <p class="validField" *ngIf="submitted && description?.errors?.['required']">
+        {{'Description is required' | translate}}.
+      </p>
+
+      <div class="center" style="gap:20px;">
+        <ion-button class="continue_btn" (click)="liveChat()">Live Chat</ion-button>
+        <ion-button class="continue_btn" (click)="submit(supportForm)">{{'Submit' | translate}}</ion-button>
+      </div>
+    </form>
+
+  </div>
+</ion-content>

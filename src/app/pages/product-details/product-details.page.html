@@ -1,0 +1,133 @@
+<ion-header>
+  <div class="mainHeader">
+    <div class="left">
+      <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+      <p class="cart_text">{{'Product Details' | translate}}</p>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px 20px 0px 20px;">
+
+    <div class="w_100" *ngIf="productIdData&&productIdData?.varients?.length>0">
+      <swiper-container [modules]="swiperModules" [options]="options" pagination="true" autoplay="true"
+        centered-slides="true" autoplay-delay="2500" autoplay-disable-on-interaction="false" spacebetween="10">
+        <swiper-slide *ngFor="let item of sizeData.image">
+          <div class="w_100 center">
+            <img class="w_100" style="height: 200px; object-fit: contain;" [src]="item" />
+          </div>
+        </swiper-slide>
+      </swiper-container>
+    </div>
+
+    <p class="cement_text">{{productIdData?.name}}</p>
+    <p class="shortDescription_text">{{productIdData?.short_description}}</p>
+
+    <div class="mainOffDiv">
+      <p class="off_text">{{currency}}{{productIdData?.price}}<del
+          class="off_text1">{{currency}}{{productIdData?.offer}}</del><span class="off_text2">{{off}}%
+          {{'OFF' | translate}}</span>
+      </p>
+      <ion-button class="add_btn" (click)="cartPage()">{{'ADD' | translate}}</ion-button>
+    </div>
+
+  </div>
+
+  <div style="height: 4px; background: #EBEBEB;"></div>
+
+  <div style="padding:0px 20px 20px 20px;">
+    <p class="description_text">{{'Description' | translate}}</p>
+    <p class="longDescription_text">{{productIdData?.long_description}}</p>
+    <div class="KeyAttributes_div">
+      <p class="KeyAttributes_text">{{'Key attributes' | translate}}</p>
+      <p class="attributes_text">{{'Industry-specific attributes' | translate}}</p>
+      <ion-grid class="pad_0">
+        <ion-row *ngFor="let item of productIdData?.attributes">
+          <ion-col size="6" class="pad_0">
+            <div class="supported_div">
+              <p class="supported_text">{{item?.name}}</p>
+            </div>
+          </ion-col>
+          <ion-col size="6" class="pad_0">
+            <div class="windows_div">
+              <p class="windows_text">{{item?.value}}</p>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+
+    <ion-button (click)="chat()" class="ChatWithSeller_btn">{{'Chat with Seller' | translate}}</ion-button>
+
+    <div class="w_100">
+      <p class="ratingsReviews_text">{{'Ratings & Reviews' | translate}}</p>
+      <div class="reviews_div">
+        <div class="center flex_col">
+          <p class="productReviews_text" [ngClass]="reviewsBtn==='Product'?'reviewsBtn':''"
+            (click)="productReviewsButton('Product')">{{'Product reviews' | translate}}</p>
+
+          <div class="w_100" *ngIf="reviewsBtn === 'Product'">
+            <p class="verySatisfied_text">{{productIdData?.rating}}<span class="verySatisfied_text1">/5 {{'Very
+                satisfied' | translate}}</span></p>
+
+            <div class="w_100" *ngFor="let item of productReviews">
+              <div class="productReviews_div">
+                <div class="username_div">
+                  <p class="username_text">{{item?.posted_by?.username?.charAt(0).toUpperCase()}}</p>
+                </div>
+                <div>
+                  <p class="username_text1">{{item?.posted_by?.username}}</p>
+                  <p class="created_date">{{moment(item?.createdAt).format("MMM DD, YYYY")}}</p>
+                </div>
+              </div>
+              <p class="description_text1">{{item?.description}}</p>
+              <div class="reviews_div1">
+                <star-rating [starType]="'svg'" [readOnly]="true" [rating]="item?.rating" name="rating"
+                  (ratingChange)="onRatingChange($event)"></star-rating>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="center flex_col">
+          <p class="sellerReviews_text" [ngClass]="reviewsBtn==='Seller'?'reviewsBtn':''"
+            (click)="productReviewsButton('Seller')">{{'Seller reviews' | translate}}</p>
+
+          <div class="w_100" *ngIf="reviewsBtn === 'Seller'">
+            <p class="verySatisfied_text">{{productIdData?.seller}}<span class="verySatisfied_text1">/5 {{'Very
+                satisfied' | translate}}</span></p>
+
+            <div class="w_100" *ngFor="let item of sellerReviews">
+              <div class="productReviews_div">
+                <div class="username_div">
+                  <p class="username_text">{{item?.posted_by?.username?.charAt(0).toUpperCase()}}</p>
+                </div>
+                <div>
+                  <p class="username_text1">{{item?.posted_by?.username}}</p>
+                  <p class="created_date">{{moment(item?.createdAt).format("MMM DD, YYYY")}}</p>
+                </div>
+              </div>
+              <p class="description_text1">{{item?.description}}</p>
+              <div class="reviews_div1">
+                <star-rating [starType]="'svg'" [readOnly]="true" [rating]="item?.rating" name="rating"
+                  [showHalfStars]="true"></star-rating>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="frequentlyBoughtTogether_card">
+    <p class="frequentlyBoughtTogether_text">{{'Frequently Bought Together' | translate}}</p>
+    <div class="w_100" style="display: flex; gap: 20px; overflow-y: auto;">
+      <app-product-card *ngFor="let item of productData" [item]="item"></app-product-card>
+    </div>
+  </div>
+
+
+</ion-content>

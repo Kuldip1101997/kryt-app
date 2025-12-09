@@ -1,0 +1,97 @@
+.mainBackground {
+    --background: white;
+    height: 100%;
+    width: 100%;
+}
+
+.main_div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.welcome_div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+}
+
+.welcome_text {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1E0909;
+    margin: 0px;
+}
+
+.signUpDetails_text {
+    font-size: 14px;
+    font-weight: 400;
+    color: #858080;
+    margin: 0px;
+}
+
+.fullName_text {
+    width: 100%;
+    padding: 0px 10px 0px 20px !important;
+    height: 50px;
+    border-radius: 10px;
+    background: linear-gradient(104deg, rgba(255, 255, 255, 0.70) -4%, #FFF 111.16%);
+    border: 2px solid #85808033;
+    color: black;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 40px 0px 0px 0px;
+}
+
+.email_text {
+    width: 100%;
+    padding: 0px 10px 0px 20px !important;
+    height: 50px;
+    border-radius: 10px;
+    background: linear-gradient(104deg, rgba(255, 255, 255, 0.70) -4%, #FFF 111.16%);
+    border: 2px solid #85808033;
+    color: black;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 20px 0px 0px 0px;
+}
+
+.signUp_text {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    text-align: center;
+    color: #858080;
+    margin: 0px;
+    padding: 30px 0px 30px 0px;
+}
+
+.signIn_btn {
+    --border-radius: 10px;
+    --background: black;
+    color: #FFF;
+    text-align: center;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    width: 100%;
+    margin: 0px;
+    height: 50px;
+    text-transform: none;
+}
+
+.account_text {
+    font-size: 12px;
+    font-weight: 400;
+    text-align: center;
+    color: #858080;
+    margin: 0px;
+    padding: 20px 0px 20px 0px;
+}

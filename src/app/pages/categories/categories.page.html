@@ -1,0 +1,31 @@
+<ion-header>
+  <div class="mainHeader">
+    <div class="left" style="gap: 15px;">
+      <img class="user_icon" [src]="userDetail?.profile" onerror="this.src='assets/images/profileImg.png'"
+        (click)="profilePage()" />
+      <p class="number_text">{{'Welcome' | translate}} {{userDetail?.username}}</p>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding:20px;">
+
+    <div class="w_100">
+      <div class="goToItems_div">
+        <p class="goToItems_text">{{'Explore By Categories' | translate}}</p>
+      </div>
+
+      <div class="categoriesCard_div">
+        <ion-grid class="pad_0">
+          <ion-row>
+            <ion-col size="6" *ngFor="let item of categoryData">
+              <app-categories-cards [item]="item"></app-categories-cards>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

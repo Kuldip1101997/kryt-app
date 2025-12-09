@@ -1,0 +1,67 @@
+ion-tab-bar {
+    --background: white;
+    height: 73px;
+}
+
+.tabsSelected {
+    // background: #1553F2;
+    // height: 35px;
+    // width: 35px;
+    // border-radius: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon {
+    font-size: 20px;
+}
+
+.icon1 {
+    font-size: 23px;
+    color: #111111;
+}
+
+.icon2 {
+    font-size: 23px;
+    color: #666666;
+}
+
+.labelText {
+    font-size: 12px;
+    font-weight: 500;
+    color: #111111;
+    margin-top: 10px;
+}
+
+.labelText1 {
+    font-size: 12px;
+    font-weight: 500;
+    color: #666666;
+    margin-top: 10px;
+}
+
+.icon_business {
+    font-size: 20px;
+    color: #111111;
+}
+
+.icon_products {
+    font-size: 20px;
+    color: #111111;
+}
+
+.account_labelText {
+    font-size: 12px;
+    font-weight: 500;
+    color: #666666;
+    margin-top: 7px;
+}
+
+.account_labelText1 {
+    font-size: 12px;
+    font-weight: 500;
+    color: #666666;
+    margin-top: 7px;
+}

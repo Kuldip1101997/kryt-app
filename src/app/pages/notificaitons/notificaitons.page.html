@@ -1,0 +1,39 @@
+<ion-header>
+  <div class="mainHeader">
+    <div class="left">
+      <ion-icon class="back_icon" name="chevron-back-outline" (click)="goBack()"></ion-icon>
+      <p class="cart_text">Notifications</p>
+    </div>
+  </div>
+
+  <!-- <div style="padding: 20px;">
+    <div class="mainHeader">
+      <div class="left">
+        <ion-icon class="back_icon" name="chevron-back-outline" (click)="goBack()"></ion-icon>
+        <ion-icon class="location_icon" name="location-outline"></ion-icon>
+        <p class="number_text">HOME - Sultan Bhag, Erraga...</p>
+      </div>
+      <img class="user_icon" src="../../../assets/images/user.png" />
+    </div>
+  </div> -->
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding:20px;">
+    <!-- <p class="notifications_text">Notifications</p> -->
+
+    <div class="mainCard">
+      <div class="card" *ngFor="let item of [1,2,3,4,5,6,7,8,9,10,]">
+        <div class="user_div">
+          <img class="user_img" src="../../../assets/images/image.png" />
+          <div>
+            <p class="vikas_text">Notification 1</p>
+            <p class="donation_text">You Got donation for your needs</p>
+          </div>
+        </div>
+        <img class="user_img1" src="../../../assets/images/image-1.png" />
+      </div>
+    </div>
+
+  </div>
+</ion-content>

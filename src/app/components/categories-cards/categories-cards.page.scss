@@ -1,0 +1,23 @@
+.categoriesCard {
+    width: 100%;
+    background: #595959;
+    border-radius: 12px;
+    // margin-top: 20px;
+    padding: 15px 10px 0px 10px;
+}
+
+.materials_text {
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    margin: 0px;
+    padding-bottom: 10px;
+    text-align: center;
+    height: 40px;
+}
+
+.structureMaterials_img {
+    height: 72px;
+    width: 100%;
+    object-fit: contain;
+}
